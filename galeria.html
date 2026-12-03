@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Galería · SportZone Complejo Multideportivo</title>
+    <meta
+      name="description"
+      content="Galería fotográfica de partidos e instalaciones de SportZone en Santo Domingo Este: fútbol sintético, baloncesto, voleibol y golf."
+    />
+    <meta property="og:title" content="Galería · SportZone" />
+    <meta
+      property="og:description"
+      content="Explora partidos, torneos y nuestras instalaciones de fútbol, baloncesto, voleibol y golf."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./galeria.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Ir a la galería de imágenes</a>
+
+    <header class="encabezado-sitio">
+      <div class="contenedor encabezado-contenido">
+        <a href="index.html" class="logo-zona">
+          <img
+            src="/assets/sportzone-logo.svg"
+            alt="SportZone, complejo multideportivo"
+            class="logo-imagen"
+          />
+        </a>
+
+        <nav class="nav-principal" aria-label="Navegación principal">
+          <a href="index.html" class="nav-enlace">Inicio</a>
+          <a href="galeria.html" class="nav-enlace activo" aria-current="page">Galería</a>
+          <a href="reserva.html" class="nav-enlace">Reservar cancha</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido" class="contenido-principal">
+      <div class="contenedor">
+        <section class="bloque-seccion" aria-labelledby="titulo-galeria">
+          <div class="galeria-cabecera">
+            <h1 id="titulo-galeria">Galería de partidos e instalaciones</h1>
+            <p class="galeria-subtitulo">
+              Revive la acción en nuestras canchas de fútbol, baloncesto, voleibol y golf. Haz clic en cualquier fotografía para verla en grande.
+            </p>
+          </div>
+
+          <!-- Buscador y filtros rápidos por disciplina -->
+          <div class="galeria-herramientas" role="search" aria-label="Buscar imágenes en la galería">
+            <div class="galeria-buscador-grupo">
+              <label for="buscador-galeria" class="galeria-buscador-etiqueta">
+                Buscar por deporte, partido o palabra clave
+              </label>
+              <div class="galeria-buscador-control">
+                <span class="galeria-buscador-icono" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                  </svg>
+                </span>
+                <input
+                  type="search"
+                  id="buscador-galeria"
+                  class="galeria-buscador-input"
+                  placeholder="Ej. fútbol, partido, baloncesto, arena, golf, noche..."
+                  autocomplete="off"
+                />
+                <button
+                  type="button"
+                  id="btn-limpiar-busqueda"
+                  class="galeria-buscador-limpiar"
+                  aria-label="Limpiar búsqueda"
+                  hidden
+                >
+                  Limpiar
+                </button>
+              </div>
+            </div>
+
+            <div class="galeria-filtros" role="group" aria-label="Filtrar por categoría">
+              <button type="button" class="filtro-chip activo" data-categoria="todas" aria-pressed="true">
+                Todos
+              </button>
+              <button type="button" class="filtro-chip" data-categoria="futbol" aria-pressed="false">
+                Fútbol
+              </button>
+              <button type="button" class="filtro-chip" data-categoria="baloncesto" aria-pressed="false">
+                Baloncesto
+              </button>
+              <button type="button" class="filtro-chip" data-categoria="voleibol" aria-pressed="false">
+                Voleibol
+              </button>
+              <button type="button" class="filtro-chip" data-categoria="golf" aria-pressed="false">
+                Golf
+              </button>
+              <button type="button" class="filtro-chip" data-categoria="instalaciones" aria-pressed="false">
+                Instalaciones
+              </button>
+            </div>
+          </div>
+
+          <div class="galeria-barra-estado">
+            <p id="galeria-contador" class="galeria-contador cifra-tabular" aria-live="polite"></p>
+          </div>
+
+          <!-- Cuadrícula de imágenes renderizada por galeria.js -->
+          <div id="galeria-cuadricula" class="galeria-cuadricula" aria-label="Fotografías de SportZone"></div>
+
+          <!-- Estado sin resultados -->
+          <div id="galeria-vacia" class="galeria-vacia" hidden>
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+              <path d="M8 11h6" />
+            </svg>
+            <h2>No encontramos imágenes con esa búsqueda</h2>
+            <p>Prueba con otra palabra clave como fútbol, baloncesto, voleibol, golf o partido.</p>
+            <button type="button" id="btn-restablecer-galeria" class="btn-reserva">
+              Ver todas las imágenes
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Visor ampliado (Lightbox) con elemento nativo dialog -->
+    <dialog id="visor-galeria" class="visor-galeria" aria-labelledby="visor-titulo" aria-describedby="visor-descripcion">
+      <div class="visor-contenido">
+        <div class="visor-barra-superior">
+          <div class="visor-meta-superior">
+            <span id="visor-etiqueta" class="visor-etiqueta"></span>
+            <span id="visor-posicion" class="visor-posicion cifra-tabular"></span>
+          </div>
+          <button type="button" id="visor-cerrar" class="visor-btn-cerrar" aria-label="Cerrar imagen ampliada">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="visor-escenario">
+          <button type="button" id="visor-anterior" class="visor-nav visor-nav-anterior" aria-label="Imagen anterior">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+
+          <figure class="visor-figura">
+            <img id="visor-imagen" src="" alt="" />
+          </figure>
+
+          <button type="button" id="visor-siguiente" class="visor-nav visor-nav-siguiente" aria-label="Imagen siguiente">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="visor-pie">
+          <h2 id="visor-titulo" class="visor-titulo"></h2>
+          <p id="visor-descripcion" class="visor-descripcion"></p>
+        </div>
+      </div>
+    </dialog>
+
+    <footer class="pie-sitio">
+      <div class="contenedor pie-contenido">
+        <span class="pie-marca">SportZone</span>
+        <div class="pie-datos">
+          <span class="pie-dato">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            Av. Charles de Gaulle, Santo Domingo Este
+          </span>
+          <span class="pie-dato cifra-tabular">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            Lunes a domingo, 7:00 a. m. a 11:00 p. m.
+          </span>
+          <span class="pie-dato">© 2026 SportZone</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
