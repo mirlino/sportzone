@@ -654,6 +654,66 @@ a {
   display: none;
 }
 
+/* Panel de cálculo de costo estimado */
+.resumen-costo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+  margin: 0 0 var(--espacio-3) 0;
+  padding: var(--espacio-2) var(--espacio-3);
+  background-color: var(--color-exito-fondo);
+  border: 1px solid var(--color-secundario);
+  border-left: 6px solid var(--color-primario);
+  border-radius: var(--radio-campo);
+  transition: background-color var(--transicion-rapida), border-color var(--transicion-rapida);
+}
+
+.resumen-costo-invalido {
+  background-color: var(--color-error-fondo);
+  border-color: var(--color-error);
+  border-left-color: var(--color-error);
+}
+
+.resumen-costo-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.resumen-costo-etiqueta {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-primario);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.resumen-costo-invalido .resumen-costo-etiqueta {
+  color: var(--color-error);
+}
+
+.resumen-costo-detalle {
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-texto-secundario);
+}
+
+.resumen-costo-monto {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-texto);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.resumen-costo-invalido .resumen-costo-monto {
+  color: var(--color-error);
+  font-size: 18px;
+}
+
 .formulario-nota-obligatorios {
   margin: 0 0 var(--espacio-3) 0;
   font-size: 14px;
@@ -1410,6 +1470,17 @@ a {
 
   #formulario-reserva {
     padding: var(--espacio-3);
+  }
+
+  .resumen-costo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--espacio-1);
+    padding: var(--espacio-2);
+  }
+
+  .resumen-costo-monto {
+    font-size: 24px;
   }
 
   .galeria-herramientas {
