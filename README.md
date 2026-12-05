@@ -12,6 +12,10 @@ Aplicación web multipágina para **SportZone**, complejo multideportivo ubicado
   - **Bloque Hero a ancho completo**: presentación principal con corte diagonal, imagen de las instalaciones iluminadas y llamada a la acción hacia el formulario de reservas.
   - **Catálogo de disciplinas (`.tarjeta-deporte`)**: cuadrícula `2 × 2` con tarjetas horizontales, divisor diagonal en verde esmeralda, fotografías por deporte, tarifas por hora y microinteracciones al pasar el cursor (`:hover`).
   - **Amenidades del complejo**: listado visual con iconografía vectorial (iluminación LED, parqueo vigilado, cafetería e hidratación, vestidores y duchas, préstamo o alquiler de equipos).
+- **Página de Galería (`galeria.html` + `galeria.js`)**:
+  - **Galería fotográfica de partidos e instalaciones**: 12 fotografías locales de partidos y áreas de fútbol, baloncesto, voleibol, golf e instalaciones nocturnas.
+  - **Buscador de imágenes en tiempo real y filtros por disciplina**: búsqueda insensible a tildes y mayúsculas por título, deporte o palabra clave, combinada con filtros rápidos y contador dinámico accesible (`aria-live="polite"`).
+  - **Visor ampliado (Lightbox)**: apertura de cada fotografía en grande mediante `<dialog>` nativo al hacer clic, con navegación anterior/siguiente, soporte de teclado (`←`, `→`, `Esc`) y cierre al hacer clic fuera de la imagen.
 - **Página de Reservas (`reserva.html`)**:
   - **Formulario estructurado (`#formulario-reserva`)**: agrupado semánticamente en *Datos de contacto* y *Datos del turno*.
   - **Validación en cliente (`script.js`)**: verificación de campos obligatorios, formato de teléfono, rango horario (`07:00` a `22:00`) y duración permitida (`1` a `4` horas), con mensajes accesibles (`role="alert"`, `aria-live="polite"`) y resumen de confirmación.
@@ -50,9 +54,11 @@ Aplicación web multipágina para **SportZone**, complejo multideportivo ubicado
 ```text
 sportzone/
 ├── index.html                        # Página de inicio (Hero, disciplinas y amenidades)
+├── galeria.html                      # Página de galería con buscador y visor lightbox
 ├── reserva.html                      # Página de solicitud de reserva de cancha
 ├── styles.css                        # Hoja de estilos compartida y diseño responsive
 ├── script.js                         # Validación del formulario y respaldo de imágenes
+├── galeria.js                        # Lógica desacoplada de galería, buscador y lightbox
 ├── public/
 │   └── assets/
 │       ├── sportzone-logo.svg        # Logotipo oficial de SportZone
@@ -60,12 +66,21 @@ sportzone/
 │       └── SportZone_diseno_visual.pdf
 ├── src/
 │   └── assets/
-│       └── images/                   # Fotografías de instalaciones y disciplinas
+│       └── images/                   # Fotografías de instalaciones, disciplinas y partidos
 │           ├── hero-sportzone.jpg
 │           ├── futbol-sintetico.jpg
 │           ├── baloncesto.jpg
 │           ├── voleibol.jpg
-│           └── golf.jpg
+│           ├── golf.jpg
+│           └── galeria/
+│               ├── partido-futbol-5.jpg
+│               ├── partido-futbol-7.jpg
+│               ├── partido-baloncesto.jpg
+│               ├── torneo-baloncesto.jpg
+│               ├── partido-voleibol.jpg
+│               ├── voleibol-arena.jpg
+│               ├── practica-golf.jpg
+│               └── mini-golf-complejo.jpg
 ├── package.json                      # Scripts y configuración del entorno
 └── vite.config.ts                    # Configuración de empaquetado multipágina (Vite)
 ```
