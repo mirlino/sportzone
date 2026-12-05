@@ -32,6 +32,7 @@
 
         <nav class="nav-principal" aria-label="Navegación principal">
           <a href="index.html" class="nav-enlace">Inicio</a>
+          <a href="galeria.html" class="nav-enlace">Galería</a>
           <a href="reserva.html" class="nav-enlace activo" aria-current="page">Reservar cancha</a>
         </nav>
       </div>
@@ -104,11 +105,11 @@
                   </label>
                   <select id="cancha" name="cancha" required>
                     <option value="">Selecciona una opción</option>
-                    <option value="futbol-5">Fútbol 5 — RD$2,000/h</option>
-                    <option value="futbol-7">Fútbol 7 — RD$3,200/h</option>
-                    <option value="baloncesto">Baloncesto — RD$1,800/h</option>
-                    <option value="voleibol">Voleibol — RD$1,500/h</option>
-                    <option value="golf">Golf — RD$1,200/h</option>
+                    <option value="futbol-5" data-precio="2000">Fútbol 5 — RD$2,000/h</option>
+                    <option value="futbol-7" data-precio="3200">Fútbol 7 — RD$3,200/h</option>
+                    <option value="baloncesto" data-precio="1800">Baloncesto — RD$1,800/h</option>
+                    <option value="voleibol" data-precio="1500">Voleibol — RD$1,500/h</option>
+                    <option value="golf" data-precio="1200">Golf — RD$1,200/h</option>
                   </select>
                   <span class="campo-error" id="error-cancha" role="alert"></span>
                 </div>
@@ -125,8 +126,25 @@
                   <label for="hora">
                     Hora de inicio <span class="marca-obligatorio" aria-hidden="true">*</span>
                   </label>
-                  <input type="time" id="hora" name="hora" min="07:00" max="22:00" required />
-                  <span class="campo-ayuda">Inicio disponible de 7:00 a. m. a 10:00 p. m.</span>
+                  <select id="hora" name="hora" required>
+                    <option value="">Selecciona una hora de inicio</option>
+                    <option value="07:00">7:00 a. m.</option>
+                    <option value="08:00">8:00 a. m.</option>
+                    <option value="09:00">9:00 a. m.</option>
+                    <option value="10:00">10:00 a. m.</option>
+                    <option value="11:00">11:00 a. m.</option>
+                    <option value="12:00">12:00 p. m.</option>
+                    <option value="13:00">1:00 p. m.</option>
+                    <option value="14:00">2:00 p. m.</option>
+                    <option value="15:00">3:00 p. m.</option>
+                    <option value="16:00">4:00 p. m.</option>
+                    <option value="17:00">5:00 p. m.</option>
+                    <option value="18:00">6:00 p. m.</option>
+                    <option value="19:00">7:00 p. m.</option>
+                    <option value="20:00">8:00 p. m.</option>
+                    <option value="21:00">9:00 p. m.</option>
+                  </select>
+                  <span class="campo-ayuda">Horario disponible de 7:00 a. m. a 10:00 p. m. (último inicio: 9:00 p. m.).</span>
                   <span class="campo-error" id="error-hora" role="alert"></span>
                 </div>
 
@@ -134,12 +152,29 @@
                   <label for="horas">
                     Cantidad de horas <span class="marca-obligatorio" aria-hidden="true">*</span>
                   </label>
-                  <input type="number" id="horas" name="horas" min="1" max="4" value="1" required />
-                  <span class="campo-ayuda">De 1 a 4 horas por solicitud.</span>
+                  <select id="horas" name="horas" required>
+                    <option value="1" selected>1 hora</option>
+                    <option value="2">2 horas</option>
+                    <option value="3">3 horas</option>
+                    <option value="4">4 horas</option>
+                  </select>
+                  <span class="campo-ayuda" id="ayuda-horas">Máximo 4 horas por solicitud (cierre a las 10:00 p. m.).</span>
                   <span class="campo-error" id="error-horas" role="alert"></span>
                 </div>
               </div>
             </fieldset>
+
+            <div id="resumen-costo" class="resumen-costo" aria-live="polite">
+              <div class="resumen-costo-info">
+                <span class="resumen-costo-etiqueta">Total estimado de la reserva</span>
+                <p id="costo-detalle" class="resumen-costo-detalle">
+                  Selecciona una cancha o área para calcular el total.
+                </p>
+              </div>
+              <output id="costo-total" class="resumen-costo-monto cifra-tabular" for="cancha hora horas">
+                RD$0
+              </output>
+            </div>
 
             <p class="formulario-nota-obligatorios">Todos los campos son obligatorios.</p>
 
@@ -147,7 +182,7 @@
               Solicitar reserva de cancha
             </button>
 
-            <p class="formulario-horario">Horario del complejo: 7:00 a. m. a 11:00 p. m.</p>
+            <p class="formulario-horario">Horario del complejo: 7:00 a. m. a 10:00 p. m.</p>
 
             <div id="estado-reserva" class="estado-reserva" aria-live="polite" hidden></div>
           </form>

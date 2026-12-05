@@ -11,6 +11,7 @@ export default defineConfig(() => {
         input: {
           main: path.resolve(__dirname, 'index.html'),
           reserva: path.resolve(__dirname, 'reserva.html'),
+          galeria: path.resolve(__dirname, 'galeria.html'),
         },
       },
     },
