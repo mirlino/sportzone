@@ -1,27 +1,41 @@
 # SportZone · Complejo Multideportivo
 
-Aplicación web multipágina para **SportZone**, complejo multideportivo ubicado en Santo Domingo Este. Permite consultar el catálogo de disciplinas deportivas, sus tarifas por hora, las amenidades del complejo y realizar solicitudes de reserva de cancha en línea.
+Aplicación web SPA desarrollada con **Vue 3 + Vue Router + Pinia + TypeScript** para **SportZone**, complejo multideportivo ubicado en Santo Domingo Este. Permite consultar el catálogo de disciplinas deportivas, sus tarifas por hora, explorar la galería fotográfica interactiva y realizar solicitudes de reserva de cancha en línea con validación reactiva y notificaciones en tiempo real.
 
-**Demo en vivo (Vercel):** [SportZone · Complejo Multideportivo en Santo Domingo Este](https://sportzones.vercel.app/index.html)
+**Demo en vivo (Vercel):** [SportZone · Complejo Multideportivo en Santo Domingo Este](https://sportzones.vercel.app/)
+
+---
+
+## Stack tecnológico
+
+- **Vue 3** (`<script setup lang="ts">` / Composition API)
+- **TypeScript** (tipado estricto validado con `vue-tsc`)
+- **Vue Router 4** (navegación SPA con lazy-loading de vistas y retrocompatibilidad con rutas `.html`)
+- **Pinia** (gestión de estado reactiva para galería/lightbox y reservas con detección de conflictos)
+- **Zod + Vee-Validate** (`@vee-validate/zod` para validación declarativa y reglas cruzadas de negocio)
+- **Vue Sonner** (notificaciones toast de éxito, fallo de validación y conflicto de horario)
+- **@vueuse/motion** (animaciones declarativas `v-motion` de entrada, scroll reveal e interacciones)
+- **Lucide Vue Next** (iconografía vectorial ligera)
+- **Vite 6** (empaquetado rápido y code-splitting automático)
 
 ---
 
 ## Características principales
 
-- **Página de Inicio (`index.html`)**:
-  - **Bloque Hero a ancho completo**: presentación principal con corte diagonal, imagen de las instalaciones iluminadas y llamada a la acción hacia el formulario de reservas.
-  - **Catálogo de disciplinas (`.tarjeta-deporte`)**: cuadrícula `2 × 2` con tarjetas horizontales, divisor diagonal en verde esmeralda, fotografías por deporte, tarifas por hora y microinteracciones al pasar el cursor (`:hover`).
-  - **Amenidades del complejo**: listado visual con iconografía vectorial (iluminación LED, parqueo vigilado, cafetería e hidratación, vestidores y duchas, préstamo o alquiler de equipos).
-- **Página de Galería (`galeria.html` + `galeria.js`)**:
-  - **Galería fotográfica de partidos e instalaciones**: 12 fotografías locales de partidos y áreas de fútbol, baloncesto, voleibol, golf e instalaciones nocturnas.
-  - **Buscador de imágenes en tiempo real y filtros por disciplina**: búsqueda insensible a tildes y mayúsculas por título, deporte o palabra clave, combinada con filtros rápidos y contador dinámico accesible (`aria-live="polite"`).
-  - **Visor ampliado (Lightbox)**: apertura de cada fotografía en grande mediante `<dialog>` nativo al hacer clic, con navegación anterior/siguiente, soporte de teclado (`←`, `→`, `Esc`) y cierre al hacer clic fuera de la imagen.
-- **Página de Reservas (`reserva.html`)**:
-  - **Formulario estructurado (`#formulario-reserva`)**: agrupado semánticamente en *Datos de contacto* y *Datos del turno*.
-  - **Validación en cliente (`script.js`)**: verificación de campos obligatorios, formato de teléfono, rango horario (`07:00` a `22:00`) y duración permitida (`1` a `4` horas), con mensajes accesibles (`role="alert"`, `aria-live="polite"`) y resumen de confirmación.
-- **Diseño adaptable y accesible**:
-  - Hoja de estilos única (`styles.css`) con variables CSS y puntos de quiebre para escritorio (`≥ 1024px`), tableta (`768px – 1023px`) y móvil (`< 768px`).
-  - Enlace de salto al contenido principal (`.skip-link`), etiquetas visibles asociadas a cada control y foco de teclado claramente definido (`:focus-visible`).
+- **Vista de Inicio (`/`)**:
+  - **Bloque Hero a ancho completo**: presentación principal con corte diagonal en verde esmeralda, imagen de las instalaciones iluminadas y CTA hacia `/reservar`.
+  - **Catálogo de disciplinas (`DisciplinaCard.vue`)**: cuadrícula `2 × 2` con tarjetas horizontales, divisor diagonal, fotografías por deporte, tarifas por hora y transiciones suaves en `:hover`.
+  - **Amenidades del complejo (`AmenidadesList.vue`)**: listado visual con iconografía vectorial.
+- **Vista de Galería (`/galeria`)**:
+  - **Catálogo tipado de 12 fotografías**: partidos e instalaciones de fútbol 5 y 7, baloncesto, voleibol indoor y de arena, driving range y mini-golf.
+  - **Buscador en tiempo real + chips por categoría (`useGaleriaStore`)**: búsqueda insensible a tildes y mayúsculas con contador accesible (`aria-live="polite"`).
+  - **Visor ampliado / Lightbox (`GaleriaLightbox.vue`)**: elemento `<dialog>` nativo con navegación anterior/siguiente, soporte de teclado (`←`, `→`, `Esc`) y restauración de foco.
+- **Vista de Reservas (`/reservar`)**:
+  - **Validación con Zod + Vee-Validate (`reserva.schema.ts`)**: campos obligatorios, teléfono mínimo 7 dígitos, horario restringido de **7:00 a. m. a 10:00 p. m.** (último inicio `9:00 p. m.`), límite de **1 a 4 horas** por solicitud y regla cruzada para impedir que `horaInicio + horas` supere las `10:00 p. m.`.
+  - **Cálculo automático de costo (`ResumenCosto.vue`)**: multiplica `tarifa por hora × horas disponibles` en tiempo real y alerta `No disponible` si se excede el horario de cierre.
+  - **Notificaciones con Vue Sonner + estado en Pinia (`useReservasStore`)**: notifica con `toast.success` al guardar una reserva válida y con `toast.error` ante errores de validación o conflictos de horario solapado en la misma cancha y fecha. Incluye botones de ejemplo rápido para probar ambos casos (éxito y fallo).
+- **Diseño responsive para escritorio, tableta y celular**:
+  - Encabezado con menú hamburguesa colapsable accesible en pantallas móviles (`< 768px`), controles táctiles (`>= 44px`) y adaptación fluida hasta celulares estrechos (`<= 420px`) sin desbordamiento horizontal.
 
 ---
 
@@ -37,52 +51,43 @@ Aplicación web multipágina para **SportZone**, complejo multideportivo ubicado
 
 ---
 
-## Sistema visual y paleta de colores
-
-| Token CSS | Color | Valor Hex | Uso principal |
-| :--- | :--- | :--- | :--- |
-| `--color-primario` | Verde profundo | `#065F46` | Encabezado, pie de página, bordes de títulos y tarjetas |
-| `--color-secundario` | Verde esmeralda | `#10B981` | Franjas diagonales, bordes y estados interactivos |
-| `--color-acento` | Verde lima | `#84CC16` | Botón principal (`.btn-reserva`) e indicador activo del menú |
-| `--color-fondo` | Gris azulado claro | `#F8FAFC` | Fondo general de página y tarjetas |
-| `--color-texto` | Azul pizarra oscuro | `#0F172A` | Tipografía principal, títulos y etiquetas |
-
----
-
 ## Estructura del proyecto
 
 ```text
 sportzone/
-├── index.html                        # Página de inicio (Hero, disciplinas y amenidades)
-├── galeria.html                      # Página de galería con buscador y visor lightbox
-├── reserva.html                      # Página de solicitud de reserva de cancha
-├── styles.css                        # Hoja de estilos compartida y diseño responsive
-├── script.js                         # Validación del formulario y respaldo de imágenes
-├── galeria.js                        # Lógica desacoplada de galería, buscador y lightbox
+├── index.html                        # Punto de entrada SPA (#app)
+├── vercel.json                       # Rewrites SPA para despliegue en Vercel
+├── vite.config.ts                    # Configuración de Vite + Vue 3
+├── tsconfig.json                     # Configuración estricta de TypeScript
 ├── public/
 │   └── assets/
 │       ├── sportzone-logo.svg        # Logotipo oficial de SportZone
-│       ├── SportZone_Icono.svg       # Isotopo del complejo
-│       └── SportZone_diseno_visual.pdf
-├── src/
-│   └── assets/
-│       └── images/                   # Fotografías de instalaciones, disciplinas y partidos
-│           ├── hero-sportzone.jpg
-│           ├── futbol-sintetico.jpg
-│           ├── baloncesto.jpg
-│           ├── voleibol.jpg
-│           ├── golf.jpg
-│           └── galeria/
-│               ├── partido-futbol-5.jpg
-│               ├── partido-futbol-7.jpg
-│               ├── partido-baloncesto.jpg
-│               ├── torneo-baloncesto.jpg
-│               ├── partido-voleibol.jpg
-│               ├── voleibol-arena.jpg
-│               ├── practica-golf.jpg
-│               └── mini-golf-complejo.jpg
-├── package.json                      # Scripts y configuración del entorno
-└── vite.config.ts                    # Configuración de empaquetado multipágina (Vite)
+│       └── SportZone_Icono.svg       # Isotipo / favicon
+└── src/
+    ├── main.ts                       # Bootstrap (Vue + Pinia + Router)
+    ├── App.vue                       # Layout raíz + Vue Sonner <Toaster />
+    ├── assets/
+    │   ├── styles/main.css           # Sistema visual SportZone + responsive móvil
+    │   └── images/                   # Fotografías de instalaciones y partidos
+    ├── types/sportzone.ts            # Interfaces y tipos TypeScript
+    ├── data/
+    │   ├── deportes.ts               # Fuente única: disciplinas, tarifas, horarios y amenidades
+    │   └── galeria.ts                # Catálogo tipado de las 12 fotografías
+    ├── utils/formato.ts              # Utilidades puras de moneda, horas, fechas y texto
+    ├── schemas/reserva.schema.ts     # Esquema de validación Zod
+    ├── stores/
+    │   ├── useGaleriaStore.ts        # Store Pinia de búsqueda, filtros y lightbox
+    │   └── useReservasStore.ts       # Store Pinia de reservas y validación de conflictos
+    ├── router/index.ts               # Rutas SPA y redirecciones retrocompatibles
+    ├── components/
+    │   ├── layout/                   # AppHeader.vue, AppFooter.vue
+    │   ├── inicio/                   # HeroSection.vue, DisciplinaCard.vue, AmenidadesList.vue
+    │   ├── galeria/                  # GaleriaFiltros.vue, GaleriaCard.vue, GaleriaLightbox.vue
+    │   └── reserva/                  # ResumenCosto.vue, ReservaConfirmacion.vue
+    └── views/
+        ├── InicioView.vue            # Ruta '/'
+        ├── GaleriaView.vue           # Ruta '/galeria'
+        └── ReservaView.vue           # Ruta '/reservar'
 ```
 
 ---
@@ -90,26 +95,21 @@ sportzone/
 ## Requisitos e instalación
 
 - **Node.js** `>= 18`
-- **npm** o **pnpm**
+- **pnpm** (recomendado) o **npm**
 
 1. **Instalar dependencias**:
    ```bash
    pnpm install
-   # o con npm:
-   npm install
    ```
 
 2. **Iniciar el servidor de desarrollo**:
    ```bash
    pnpm dev
-   # o con npm:
-   npm run dev
    ```
-   La aplicación estará disponible en `http://localhost:3000`.
+   Disponible en `http://localhost:3000`.
 
-3. **Generar compilación de producción**:
+3. **Verificar tipos TypeScript y compilar para producción**:
    ```bash
+   pnpm type-check
    pnpm build
-   # o con npm:
-   npm run build
    ```
