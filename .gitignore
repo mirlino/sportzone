@@ -1,3 +1,4 @@
+# --- Vue / Node ---
 node_modules/
 build/
 dist/
@@ -5,4 +6,13 @@ coverage/
 .DS_Store
 *.log
 .env*
+!.env.example
 .vs/
+
+# --- .NET / Visual Studio ---
+bin/
+obj/
+.vs/
+*.user
+*.suo
+appsettings.Development.json
