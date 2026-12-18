@@ -28,7 +28,6 @@ import { useAuthStore } from '@/stores/useAuthStore';
 import { useReservaPendienteStore } from '@/stores/useReservaPendienteStore';
 import type { DisciplinaId } from '@/types/sportzone';
 import {
-  MOTION_BARRA_SECUNDARIA,
   MOTION_CABECERA_PAGINA,
   MOTION_CONTENIDO_PAGINA,
 } from '@/utils/animaciones';
@@ -73,7 +72,7 @@ const borradorInicial = !authStore.estaAutenticado
   ? reservaPendienteStore.solicitudPendiente
   : null;
 
-const { errors, handleSubmit, defineField, setFieldValue, setValues, validateField } = useForm({
+const { errors, handleSubmit, defineField, setFieldValue, validateField } = useForm({
   validationSchema: toTypedSchema(reservaSchema),
   initialValues: {
     nombre: authStore.usuario?.nombre ?? borradorInicial?.nombreCliente ?? '',
@@ -247,34 +246,6 @@ const enviarSolicitud = handleSubmit(
   },
 );
 
-const probarEjemploExito = async (): Promise<void> => {
-  const primeraCancha = canchasActivas.value[0];
-  setValues({
-    nombre: authStore.usuario?.nombre || 'Luis Ramírez',
-    telefono: authStore.usuario?.telefono || '809-555-0148',
-    disciplina: primeraCancha?.disciplinaId ?? 'futbol-sintetico',
-    cancha: primeraCancha?.id ?? 'futbol-5',
-    fecha: fechaMinima,
-    hora: '14:00',
-    horas: 2,
-  });
-  await enviarSolicitud();
-};
-
-const probarEjemploFallo = async (): Promise<void> => {
-  const primeraCancha = canchasActivas.value[0];
-  setValues({
-    nombre: authStore.usuario?.nombre || 'María Gómez',
-    telefono: authStore.usuario?.telefono || '809-555-0199',
-    disciplina: primeraCancha?.disciplinaId ?? 'baloncesto',
-    cancha: primeraCancha?.id ?? 'baloncesto',
-    fecha: fechaMinima,
-    hora: '19:00',
-    horas: 4,
-  });
-  await enviarSolicitud();
-};
-
 const manejarPagoCompletado = (comprobante: TransaccionPago): void => {
   if (ultimaReservaGuardada.value) {
     ultimaReservaGuardada.value = {
@@ -310,31 +281,9 @@ const manejarErrorReservaPostAuth = async (mensaje: string): Promise<void> => {
         </RouterLink>
       </div>
 
-      <!-- <div
-        v-motion="MOTION_BARRA_SECUNDARIA"
-        class="ejemplos-barra"
-        aria-label="Ejemplos rápidos de prueba"
-      >
-        <span class="ejemplos-texto">Probar guardado y notificaciones:</span>
-        <div class="ejemplos-acciones">
-          <button
-            type="button"
-            class="btn-ejemplo btn-ejemplo-exito"
-            :disabled="crearReservaMutation.isPending.value"
-            @click="probarEjemploExito"
-          >
-            Guardar ejemplo válido
-          </button>
-          <button
-            type="button"
-            class="btn-ejemplo btn-ejemplo-fallo"
-            :disabled="crearReservaMutation.isPending.value"
-            @click="probarEjemploFallo"
-          >
-            Guardar ejemplo con fallo (7 p. m. + 4 h)
-          </button>
-        </div>
-      </div> -->
+      <p v-if="canchasQuery.isError.value" class="campo-ayuda" role="status">
+        No se pudieron cargar las tarifas en vivo; se muestran las tarifas locales de respaldo.
+      </p>
 
       <form
         id="formulario-reserva"
