@@ -28,6 +28,10 @@ export const useMisReservasQuery = (usuarioId: MaybeRefOrGetter<string | null | 
     enabled: computed(() => Boolean(toValue(usuarioId))),
   });
 
+const invalidarReservas = async (queryClient: ReturnType<typeof useQueryClient>): Promise<void> => {
+  await queryClient.invalidateQueries({ queryKey: queryKeys.reservas.all });
+};
+
 /**
  * Mutación para registrar una nueva reservación e invalidar listas de reservas.
  */
@@ -35,8 +39,8 @@ export const useCrearReservaMutation = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (payload: CrearReservaDto) => reservasService.crear(payload),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: queryKeys.reservas.all });
+    onSuccess: async () => {
+      await invalidarReservas(queryClient);
     },
   });
 };
@@ -49,8 +53,8 @@ export const useActualizarReservaMutation = () => {
   return useMutation({
     mutationFn: ({ id, payload }: { id: string; payload: ActualizarReservaDto }) =>
       reservasService.actualizar(id, payload),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: queryKeys.reservas.all });
+    onSuccess: async () => {
+      await invalidarReservas(queryClient);
     },
   });
 };
@@ -62,8 +66,8 @@ export const useCancelarReservaMutation = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => reservasService.cancelar(id),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: queryKeys.reservas.all });
+    onSuccess: async () => {
+      await invalidarReservas(queryClient);
     },
   });
 };
@@ -75,8 +79,8 @@ export const useEliminarReservaMutation = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => reservasService.eliminar(id),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: queryKeys.reservas.all });
+    onSuccess: async () => {
+      await invalidarReservas(queryClient);
     },
   });
 };
