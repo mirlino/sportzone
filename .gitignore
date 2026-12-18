@@ -1,8 +1,128 @@
+# ==========================================
+# FRONTEND: Vue 3 / Vite / Node / TypeScript
+# ==========================================
+
+# Dependencias y compilados
 node_modules/
-build/
 dist/
+dist-ssr/
 coverage/
-.DS_Store
+*.local
+*.tsbuildinfo
+
+# Logs de gestores de paquetes
+logs/
 *.log
-.env*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Variables de entorno locales (deja .env.example si usas uno)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Cachés de herramientas
+.vite/
+.eslintcache
+.stylelintcache
+
+# ==========================================
+# BACKEND: .NET 10 / EF Core / Visual Studio
+# ==========================================
+
+# Carpetas de compilación y salida
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+publish/
+bld/
+artifacts/
+
+# Configuración y archivos temporales de Visual Studio
 .vs/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+*.rsuser
+*.userprefs
+*.cache
+*.pidb
+*.svclog
+*.scc
+*.vssscc
+*.vspscc
+_UpgradeReport_Backup/
+UpgradeLog*.XML
+UpgradeLog*.htm
+ServiceFabricBackup/
+*.rptproj.bak
+
+# Resultados de pruebas y cobertura
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.trx
+*.coverage
+*.coveragexml
+
+# Paquetes NuGet locales y restauraciones
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+project.lock.json
+project.fragment.lock.json
+*.nuget.props
+*.nuget.targets
+
+# Entity Framework Core y bases de datos locales (SQLite / LocalDB)
+*.db
+*.db-shm
+*.db-wal
+*.mdf
+*.ldf
+*.ndf
+
+# Secretos y configuraciones locales
+secrets.json
+Secrets.json
+Secret.json
+appsettings.Development.json
+appsettings.Local.json
+appsettings.*.local.json
+*.pfx
+*.p12
+*.key
+*.pem
+
+# ==========================================
+# EDITORES Y SISTEMA OPERATIVO
+# ==========================================
+
+# VS Code (mantiene extensiones y settings compartidos)
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# JetBrains Rider / WebStorm
+.idea/
+*.sln.iml
+
+# Windows y macOS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
