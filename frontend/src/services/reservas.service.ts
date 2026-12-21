@@ -7,6 +7,21 @@ import type {
 import { apiClient } from '@/services/http/apiClient';
 
 /**
+ * Desempaqueta respuestas envueltas en `ApiResponse<T>` (`{ ok, data }`) o directas `T`.
+ */
+const extraerPayload = <T>(body: ApiResponse<T> | T): T => {
+  if (
+    body &&
+    typeof body === 'object' &&
+    'data' in body &&
+    (body as ApiResponse<T>).data !== undefined
+  ) {
+    return (body as ApiResponse<T>).data;
+  }
+  return body as T;
+};
+
+/**
  * Servicio HTTP para gestión integral de reservaciones (públicas, de cliente y administrativas).
  */
 export const reservasService = {
@@ -16,8 +31,10 @@ export const reservasService = {
    * @returns Lista completa de `ReservaItem`.
    */
   async listarTodas(): Promise<ReservaItem[]> {
-    const { data } = await apiClient.get<ApiResponse<ReservaItem[]>>('/api/reservas');
-    return data.data;
+    const { data } = await apiClient.get<ApiResponse<ReservaItem[]> | ReservaItem[]>(
+      '/api/reservas',
+    );
+    return extraerPayload(data);
   },
 
   /**
@@ -26,8 +43,10 @@ export const reservasService = {
    * @returns Lista de `ReservaItem` del usuario en sesión.
    */
   async listarMias(): Promise<ReservaItem[]> {
-    const { data } = await apiClient.get<ApiResponse<ReservaItem[]>>('/api/reservas/mias');
-    return data.data;
+    const { data } = await apiClient.get<ApiResponse<ReservaItem[]> | ReservaItem[]>(
+      '/api/reservas/mias',
+    );
+    return extraerPayload(data);
   },
 
   /**
@@ -37,8 +56,11 @@ export const reservasService = {
    * @returns Reservación creada `ReservaItem`.
    */
   async crear(payload: CrearReservaDto): Promise<ReservaItem> {
-    const { data } = await apiClient.post<ApiResponse<ReservaItem>>('/api/reservas', payload);
-    return data.data;
+    const { data } = await apiClient.post<ApiResponse<ReservaItem> | ReservaItem>(
+      '/api/reservas',
+      payload,
+    );
+    return extraerPayload(data);
   },
 
   /**
@@ -49,11 +71,11 @@ export const reservasService = {
    * @returns Reservación actualizada `ReservaItem`.
    */
   async actualizar(id: string, payload: ActualizarReservaDto): Promise<ReservaItem> {
-    const { data } = await apiClient.put<ApiResponse<ReservaItem>>(
+    const { data } = await apiClient.put<ApiResponse<ReservaItem> | ReservaItem>(
       `/api/reservas/${encodeURIComponent(id)}`,
       payload,
     );
-    return data.data;
+    return extraerPayload(data);
   },
 
   /**
@@ -63,10 +85,10 @@ export const reservasService = {
    * @returns Reservación actualizada con estado `Cancelada`.
    */
   async cancelar(id: string): Promise<ReservaItem> {
-    const { data } = await apiClient.patch<ApiResponse<ReservaItem>>(
+    const { data } = await apiClient.patch<ApiResponse<ReservaItem> | ReservaItem>(
       `/api/reservas/${encodeURIComponent(id)}/cancelar`,
     );
-    return data.data;
+    return extraerPayload(data);
   },
 
   /**
